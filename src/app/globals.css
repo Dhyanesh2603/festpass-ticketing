@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #07090f;
+  --color-foreground: #f1f5f9;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #07090f;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 20%, rgba(168, 85, 247, 0.14), transparent 65%),
+    radial-gradient(ellipse 40% 35% at 15% 80%, rgba(14, 165, 233, 0.08), transparent 65%);
+  background-attachment: fixed;
+  color: #f1f5f9;
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+.stage-arc {
+  background: linear-gradient(180deg, rgba(129, 140, 248, 0.45) 0%, rgba(129, 140, 248, 0.04) 100%);
+  box-shadow: 0 -10px 40px -10px rgba(99, 102, 241, 0.55);
+}
+
+.glass-panel {
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
