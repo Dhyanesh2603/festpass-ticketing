@@ -2,8 +2,8 @@
 
 A concurrency-safe, full-stack event ticketing and venue entry web application built for a college fest headline event (**100 seats · ₹199 flat price · 5-minute reservation holds · Razorpay Test Mode · HMAC-SHA256 QR passes**).
 
-> **Live Demo URL:** _(updated upon deployment)_  
-> **GitHub Repository:** _(updated upon push)_
+> **Live Demo URL:** https://festpass-ticketing.vercel.app  
+> **GitHub Repository:** https://github.com/Dhyanesh2603/festpass-ticketing
 
 ---
 
