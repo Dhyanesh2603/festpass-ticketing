@@ -51,10 +51,10 @@ export function CountdownTimer({
       <span
         className={`inline-flex items-center gap-1 font-mono text-sm font-bold ${
           expired
-            ? "text-rose-400"
+            ? "text-[#BE123C]"
             : urgent
-              ? "animate-pulse text-amber-300"
-              : "text-amber-200"
+              ? "animate-pulse text-[#B45309]"
+              : "text-[#92400E]"
         }`}
       >
         <Clock className="h-3.5 w-3.5" />
@@ -67,47 +67,47 @@ export function CountdownTimer({
 
   return (
     <div
-      className={`rounded-2xl border p-4 ${
+      className={`rounded-xl border p-4 ${
         expired
-          ? "border-rose-500/40 bg-rose-500/10"
+          ? "border-[#FECDD3] bg-[#FFF1F2]"
           : urgent
-            ? "border-amber-400/50 bg-amber-500/15"
-            : "border-indigo-400/30 bg-indigo-500/10"
+            ? "border-[#FDE68A] bg-[#FFFBEB]"
+            : "border-[#E6E1D8] bg-[#F3EFE8]"
       }`}
     >
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
-          <Clock
-            className={`h-4 w-4 ${
-              expired
-                ? "text-rose-400"
-                : urgent
-                  ? "animate-pulse text-amber-300"
-                  : "text-indigo-300"
-            }`}
-          />
+        <div
+          className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-wider ${
+            expired
+              ? "text-[#BE123C]"
+              : urgent
+                ? "text-[#B45309]"
+                : "text-[#5C574F]"
+          }`}
+        >
+          <Clock className={`h-4 w-4 ${urgent ? "animate-pulse" : ""}`} />
           {expired ? "Reservation Expired" : "Seat Hold Expires In"}
         </div>
         <span
           className={`font-mono text-2xl font-bold tracking-tight ${
             expired
-              ? "text-rose-300"
+              ? "text-[#BE123C]"
               : urgent
-                ? "text-amber-300"
-                : "text-white"
+                ? "text-[#B45309]"
+                : "text-[#161412]"
           }`}
         >
           {expired ? "00:00" : formatCountdown(remainingMs)}
         </span>
       </div>
-      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-900/70">
+      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white">
         <div
           className={`h-full transition-all duration-500 ${
             expired
-              ? "bg-rose-500"
+              ? "bg-[#BE123C]"
               : urgent
-                ? "bg-amber-400"
-                : "bg-gradient-to-r from-indigo-400 to-violet-400"
+                ? "bg-[#D97706]"
+                : "bg-[#161412]"
           }`}
           style={{ width: `${pct}%` }}
         />

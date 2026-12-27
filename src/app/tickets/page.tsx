@@ -47,22 +47,25 @@ export default function MyTicketsPage() {
 
   if (authLoading || loading) {
     return (
-      <div className="space-y-4 py-8">
-        <div className="h-44 animate-pulse rounded-3xl bg-white/5" />
-        <div className="h-44 animate-pulse rounded-3xl bg-white/5" />
+      <div className="space-y-4">
+        <div className="h-44 animate-pulse rounded-2xl border border-[#E6E1D8] bg-[#F3EFE8]" />
+        <div className="h-44 animate-pulse rounded-2xl border border-[#E6E1D8] bg-[#F3EFE8]" />
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 py-4">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E6E1D8] pb-5">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#E04F2E]">
+            Attendee Wallet
+          </span>
+          <h1 className="font-display mt-1 text-3xl font-bold tracking-tight text-[#161412]">
             My Digital Passes
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
-            Present your unique signed QR ticket at Gate 2. Each ticket admits
+          <p className="mt-1 text-sm text-[#5C574F]">
+            Present your unique signed QR ticket at Gate 2. Each pass admits
             exactly one attendee.
           </p>
         </div>
@@ -70,16 +73,16 @@ export default function MyTicketsPage() {
           <button
             type="button"
             onClick={() => void loadBookings()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-white/10"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDD6CA] bg-white px-3 py-2 text-xs font-semibold text-[#161412] hover:bg-[#F3EFE8]"
           >
-            <RefreshCw className="h-3.5 w-3.5" />
+            <RefreshCw className="h-3.5 w-3.5 text-[#5C574F]" />
             Refresh
           </button>
           {allTickets.length > 0 && (
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-400"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#161412] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#2C2824]"
             >
               <Printer className="h-3.5 w-3.5" />
               Print Passes
@@ -91,8 +94,8 @@ export default function MyTicketsPage() {
       {/* Confirmed QR Tickets */}
       {allTickets.length > 0 ? (
         <section className="space-y-4">
-          <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-indigo-300">
-            <QrCode className="h-4 w-4" />
+          <h2 className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#5C574F]">
+            <QrCode className="h-4 w-4 text-[#E04F2E]" />
             Active QR Tickets ({allTickets.length})
           </h2>
           <div className="grid gap-4">
@@ -106,17 +109,17 @@ export default function MyTicketsPage() {
           </div>
         </section>
       ) : (
-        <div className="glass-panel rounded-3xl p-10 text-center">
-          <TicketIcon className="mx-auto h-10 w-10 text-slate-500" />
-          <h2 className="mt-3 text-lg font-semibold text-white">
+        <div className="editorial-card rounded-2xl p-10 text-center">
+          <TicketIcon className="mx-auto h-10 w-10 text-[#A8A095]" />
+          <h2 className="font-display mt-3 text-lg font-bold text-[#161412]">
             No confirmed tickets yet
           </h2>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#5C574F]">
             Pick your seats for AURA &apos;26 to generate your instant QR pass.
           </p>
           <Link
             href="/"
-            className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-400"
+            className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-[#E04F2E] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#C73E1F]"
           >
             Browse Available Seats
             <ArrowRight className="h-4 w-4" />
@@ -126,14 +129,14 @@ export default function MyTicketsPage() {
 
       {/* Booking History */}
       {bookings.length > 0 && (
-        <section className="no-print space-y-4">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+        <section className="no-print space-y-3">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#5C574F]">
             Booking History ({bookings.length})
           </h2>
-          <div className="glass-panel overflow-hidden rounded-3xl">
+          <div className="editorial-card overflow-hidden rounded-2xl">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-white/10 bg-white/[0.02] text-[11px] uppercase tracking-wider text-slate-400">
+                <thead className="border-b border-[#E6E1D8] bg-[#FAF8F5] text-[11px] font-semibold uppercase tracking-wider text-[#8C857B]">
                   <tr>
                     <th className="px-5 py-3">Ref</th>
                     <th className="px-5 py-3">Seats</th>
@@ -143,30 +146,32 @@ export default function MyTicketsPage() {
                     <th className="px-5 py-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-[#E6E1D8]">
                   {bookings.map((b) => (
-                    <tr key={b.id} className="hover:bg-white/[0.02]">
-                      <td className="px-5 py-3.5 font-mono text-xs text-slate-200">
+                    <tr key={b.id} className="hover:bg-[#FAF8F5]">
+                      <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[#161412]">
                         {b.bookingRef}
                       </td>
-                      <td className="px-5 py-3.5 font-mono text-xs text-indigo-300">
+                      <td className="px-5 py-3.5 font-mono text-xs font-bold text-[#E04F2E]">
                         {b.seatLabels.join(", ")}
                       </td>
-                      <td className="px-5 py-3.5 font-mono text-xs text-white">
+                      <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[#161412]">
                         {formatINR(b.amountPaise)}
                       </td>
                       <td className="px-5 py-3.5">
                         <StatusBadge status={b.status} />
                       </td>
-                      <td className="px-5 py-3.5 text-xs text-slate-400">
+                      <td className="px-5 py-3.5 text-xs text-[#5C574F]">
                         {formatDateTime(b.createdAt)}
                       </td>
                       <td className="px-5 py-3.5 text-right">
                         <Link
                           href={`/checkout/${b.id}`}
-                          className="text-xs font-semibold text-indigo-300 hover:underline"
+                          className="text-xs font-semibold text-[#E04F2E] hover:underline"
                         >
-                          {b.status === "PENDING" ? "Complete Payment →" : "Details"}
+                          {b.status === "PENDING"
+                            ? "Complete Payment →"
+                            : "Details"}
                         </Link>
                       </td>
                     </tr>
@@ -183,17 +188,17 @@ export default function MyTicketsPage() {
 
 function StatusBadge({ status }: { status: BookingView["status"] }) {
   const styles: Record<BookingView["status"], string> = {
-    CONFIRMED: "bg-emerald-500/20 text-emerald-300",
-    PENDING: "bg-amber-500/20 text-amber-200",
-    EXPIRED: "bg-slate-700/70 text-slate-300",
-    CANCELLED: "bg-slate-700/70 text-slate-300",
-    FAILED: "bg-rose-500/20 text-rose-300",
-    REFUND_REQUIRED: "bg-orange-500/25 text-orange-200",
-    REFUNDED: "bg-sky-500/20 text-sky-200",
+    CONFIRMED: "border-[#BBF7D0] bg-[#ECFDF3] text-[#15803D]",
+    PENDING: "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]",
+    EXPIRED: "border-[#DDD6CA] bg-[#F3EFE8] text-[#5C574F]",
+    CANCELLED: "border-[#DDD6CA] bg-[#F3EFE8] text-[#5C574F]",
+    FAILED: "border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]",
+    REFUND_REQUIRED: "border-[#FED7AA] bg-[#FFF7ED] text-[#C2410C]",
+    REFUNDED: "border-[#99F6E4] bg-[#F0FDFA] text-[#0F766E]",
   };
   return (
     <span
-      className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${styles[status]}`}
+      className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${styles[status]}`}
     >
       {status}
     </span>

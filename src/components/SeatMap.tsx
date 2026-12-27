@@ -34,11 +34,15 @@ export function SeatMap({
 
   return (
     <div className="w-full">
-      {/* Stage indicator */}
+      {/* Architectural Main Stage bar */}
       <div className="mb-8 flex flex-col items-center">
-        <div className="stage-arc h-10 w-full max-w-lg rounded-t-[100%] border-t-2 border-indigo-400/70" />
-        <span className="-mt-6 font-mono text-[11px] font-semibold uppercase tracking-[0.35em] text-indigo-200/90">
-          Main Stage
+        <div className="stage-bar flex h-10 w-full max-w-lg items-center justify-center rounded-b-lg">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.35em] text-[#161412]">
+            Main Stage
+          </span>
+        </div>
+        <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8C857B]">
+          All seats face front · ₹199 flat tier
         </span>
       </div>
 
@@ -49,26 +53,26 @@ export function SeatMap({
             const rowSeats = byRow.get(row) || [];
             const sectionLabel =
               row === "A"
-                ? "FRONT ZONE"
+                ? "FRONT ZONE · ROWS A–C"
                 : row === "D"
-                  ? "MID ZONE"
+                  ? "MID ZONE · ROWS D–G"
                   : row === "H"
-                    ? "BALCONY"
+                    ? "BALCONY · ROWS H–J"
                     : null;
 
             return (
               <div key={row}>
                 {sectionLabel && (
-                  <div className="mb-1.5 mt-3 flex items-center gap-2 px-1 first:mt-0">
-                    <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-slate-500">
+                  <div className="mb-2 mt-4 flex items-center gap-3 px-1 first:mt-0">
+                    <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-[#8C857B]">
                       {sectionLabel}
                     </span>
-                    <div className="h-px flex-1 bg-white/5" />
+                    <div className="h-px flex-1 bg-[#E6E1D8]" />
                   </div>
                 )}
 
                 <div className="flex items-center justify-center gap-2">
-                  <span className="w-5 text-center font-mono text-xs font-semibold text-slate-500">
+                  <span className="w-5 text-center font-mono text-xs font-semibold text-[#8C857B]">
                     {row}
                   </span>
 
@@ -91,7 +95,7 @@ export function SeatMap({
                   </div>
 
                   {/* Center aisle */}
-                  <div className="w-6 text-center font-mono text-[9px] text-slate-700">
+                  <div className="flex w-9 items-center justify-center font-mono text-[9px] font-medium tracking-widest text-[#B5AEA2]">
                     {row === "E" ? "AISLE" : ""}
                   </div>
 
@@ -113,7 +117,7 @@ export function SeatMap({
                     ))}
                   </div>
 
-                  <span className="w-5 text-center font-mono text-xs font-semibold text-slate-500">
+                  <span className="w-5 text-center font-mono text-xs font-semibold text-[#8C857B]">
                     {row}
                   </span>
                 </div>
@@ -124,16 +128,19 @@ export function SeatMap({
       </div>
 
       {/* Legend */}
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
-        <LegendItem swatch="bg-emerald-500/20 border-emerald-400/50" label="Available" />
+      <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-[#E6E1D8] pt-5 text-xs font-medium text-[#5C574F]">
+        <LegendItem
+          swatch="bg-white border-[#86EFAC] ring-1 ring-inset ring-[#15803D]/10"
+          label="Available"
+        />
         {!inspectorMode && (
-          <LegendItem swatch="bg-indigo-500 border-indigo-300" label="Selected" />
+          <LegendItem swatch="bg-[#E04F2E] border-[#C73E1F]" label="Selected" />
         )}
-        <LegendItem swatch="bg-amber-500/25 border-amber-400/60" label="Held (5m)" />
+        <LegendItem swatch="bg-[#FFFBEB] border-[#F59E0B]" label="Held (5m)" />
         {!inspectorMode && (
-          <LegendItem swatch="bg-sky-500/35 border-sky-400/70" label="Your Seat" />
+          <LegendItem swatch="bg-[#F0FDFA] border-[#0F766E]" label="Your Seat" />
         )}
-        <LegendItem swatch="bg-slate-800 border-slate-700" label="Booked" />
+        <LegendItem swatch="bg-[#EAE5DC] border-[#D6CFC3]" label="Booked" />
       </div>
     </div>
   );
@@ -159,28 +166,29 @@ function SeatButton({
     : readonly || seat.status !== "AVAILABLE";
 
   let styles =
-    "bg-emerald-500/15 border-emerald-400/40 text-emerald-200 hover:bg-emerald-500/30 hover:border-emerald-300 hover:-translate-y-0.5";
+    "bg-white border-[#86EFAC] text-[#15803D] hover:bg-[#ECFDF3] hover:border-[#15803D] hover:-translate-y-0.5 shadow-[0_1px_0_rgba(21,128,61,0.15)]";
 
   if (selected) {
     styles =
-      "bg-indigo-500 border-indigo-200 text-white shadow-lg shadow-indigo-500/40 scale-105";
+      "bg-[#E04F2E] border-[#C73E1F] text-white -translate-y-0.5 shadow-sm";
   } else if (seat.isMine && seat.status === "BOOKED") {
-    styles = "bg-sky-500/30 border-sky-400/70 text-sky-100 cursor-not-allowed";
+    styles =
+      "bg-[#F0FDFA] border-[#0F766E] text-[#0F766E] cursor-not-allowed";
   } else if (seat.isMine && seat.status === "HELD") {
     styles =
-      "bg-amber-500/35 border-amber-300/80 text-amber-100 ring-1 ring-amber-300/40 cursor-not-allowed";
+      "bg-[#FFF1ED] border-[#E04F2E] text-[#C73E1F] ring-1 ring-[#E04F2E]/30 cursor-not-allowed";
   } else if (seat.status === "HELD") {
     styles =
-      "bg-amber-500/20 border-amber-400/50 text-amber-200 cursor-not-allowed";
+      "bg-[#FFFBEB] border-[#F59E0B] text-[#B45309] cursor-not-allowed";
   } else if (seat.status === "BOOKED") {
     styles =
-      "bg-slate-800/90 border-slate-700/80 text-slate-500 cursor-not-allowed";
+      "bg-[#EAE5DC] border-[#D6CFC3] text-[#9A9286] cursor-not-allowed";
   }
 
   if (inspectorMode) {
-    styles += " cursor-pointer hover:brightness-125";
+    styles += " cursor-pointer hover:brightness-95";
     if (inspected) {
-      styles += " ring-2 ring-white ring-offset-2 ring-offset-[#07090f]";
+      styles += " ring-2 ring-[#161412] ring-offset-2 ring-offset-white";
     }
   }
 
@@ -195,7 +203,7 @@ function SeatButton({
       onClick={onClick}
       title={tooltip}
       aria-label={tooltip}
-      className={`flex h-9 w-10 items-center justify-center rounded-lg border font-mono text-[11px] font-semibold transition-all duration-150 ${styles}`}
+      className={`flex h-9 w-10 items-center justify-center rounded-md border font-mono text-[11px] font-semibold transition-all duration-150 ${styles}`}
     >
       {seat.seatLabel}
     </button>

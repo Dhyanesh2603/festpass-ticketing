@@ -52,21 +52,23 @@ function LoginFormInner() {
   }
 
   return (
-    <div className="mx-auto max-w-md py-10">
-      <div className="glass-panel rounded-3xl p-7 sm:p-8">
+    <div className="mx-auto max-w-md py-8">
+      <div className="editorial-card rounded-2xl p-7 sm:p-8">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/30">
-            <LogIn className="h-6 w-6 text-white" />
+          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-[#E04F2E]">
+            <LogIn className="h-5 w-5 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-white">Welcome back</h1>
-          <p className="mt-1 text-sm text-slate-400">
-            Sign in to reserve seats, view QR passes, or manage check-ins.
+          <h1 className="font-display text-2xl font-bold text-[#161412]">
+            Sign in to FestPass
+          </h1>
+          <p className="mt-1 text-sm text-[#5C574F]">
+            Reserve seats, view QR passes, or manage venue check-ins.
           </p>
         </div>
 
         {error && (
-          <div className="mb-4 flex items-start gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+          <div className="mb-4 flex items-start gap-2 rounded-xl border border-[#FECDD3] bg-[#FFF1F2] p-3 text-xs font-medium text-[#BE123C]">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
@@ -79,7 +81,7 @@ function LoginFormInner() {
           className="space-y-4"
         >
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-300">
+            <label className="mb-1.5 block text-xs font-semibold text-[#161412]">
               Email Address
             </label>
             <input
@@ -88,11 +90,11 @@ function LoginFormInner() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@college.edu"
-              className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-400"
+              className="w-full rounded-xl border border-[#DDD6CA] bg-white px-3.5 py-2.5 text-sm text-[#161412] placeholder-[#A8A095] outline-none transition focus:border-[#161412]"
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-300">
+            <label className="mb-1.5 block text-xs font-semibold text-[#161412]">
               Password
             </label>
             <input
@@ -101,21 +103,21 @@ function LoginFormInner() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-400"
+              className="w-full rounded-xl border border-[#DDD6CA] bg-white px-3.5 py-2.5 text-sm text-[#161412] placeholder-[#A8A095] outline-none transition focus:border-[#161412]"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110 disabled:opacity-50"
+            className="w-full rounded-xl bg-[#E04F2E] py-2.5 text-sm font-bold text-white transition hover:bg-[#C73E1F] disabled:opacity-50"
           >
             {loading ? "Signing in..." : "Sign In"}
           </button>
         </form>
 
         {/* Demo quick logins */}
-        <div className="mt-6 border-t border-white/10 pt-5">
-          <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        <div className="mt-6 border-t border-[#E6E1D8] pt-5">
+          <p className="mb-3 text-center font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8C857B]">
             One-Click Demo Accounts
           </p>
           <div className="grid grid-cols-2 gap-2.5">
@@ -125,11 +127,11 @@ function LoginFormInner() {
               onClick={() =>
                 void submitLogin("attendee@festpass.edu", "Attendee@123")
               }
-              className="flex flex-col items-center gap-1 rounded-xl border border-indigo-400/30 bg-indigo-500/10 p-3 text-xs font-semibold text-indigo-200 transition hover:bg-indigo-500/20"
+              className="flex flex-col items-center gap-1 rounded-xl border border-[#E6E1D8] bg-[#FAF8F5] p-3 text-xs font-semibold text-[#161412] transition hover:border-[#161412] hover:bg-[#F3EFE8]"
             >
-              <Ticket className="h-4 w-4 text-indigo-300" />
+              <Ticket className="h-4 w-4 text-[#E04F2E]" />
               Demo Attendee
-              <span className="font-mono text-[10px] font-normal text-slate-400">
+              <span className="font-mono text-[10px] font-normal text-[#8C857B]">
                 attendee@...
               </span>
             </button>
@@ -139,22 +141,22 @@ function LoginFormInner() {
               onClick={() =>
                 void submitLogin("organizer@festpass.edu", "Organizer@123")
               }
-              className="flex flex-col items-center gap-1 rounded-xl border border-amber-400/30 bg-amber-500/10 p-3 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/20"
+              className="flex flex-col items-center gap-1 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-3 text-xs font-semibold text-[#92400E] transition hover:border-[#D97706] hover:bg-[#FEF3C7]"
             >
-              <ShieldCheck className="h-4 w-4 text-amber-300" />
+              <ShieldCheck className="h-4 w-4 text-[#B45309]" />
               Demo Organizer
-              <span className="font-mono text-[10px] font-normal text-slate-400">
+              <span className="font-mono text-[10px] font-normal text-[#B45309]/80">
                 organizer@...
               </span>
             </button>
           </div>
         </div>
 
-        <p className="mt-6 text-center text-xs text-slate-400">
+        <p className="mt-6 text-center text-xs text-[#5C574F]">
           Don&apos;t have an account?{" "}
           <Link
             href="/auth/register"
-            className="font-semibold text-indigo-300 hover:underline"
+            className="font-semibold text-[#E04F2E] hover:underline"
           >
             Create an attendee account
           </Link>
@@ -168,7 +170,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto my-12 h-96 max-w-md animate-pulse rounded-3xl bg-white/5" />
+        <div className="mx-auto my-12 h-96 max-w-md animate-pulse rounded-2xl border border-[#E6E1D8] bg-[#F3EFE8]" />
       }
     >
       <LoginFormInner />

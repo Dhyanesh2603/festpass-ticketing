@@ -1,8 +1,18 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+  Space_Grotesk,
+} from "next/font/google";
 import { AuthProvider } from "@/components/AuthProvider";
 import { Navbar } from "@/components/Navbar";
 import "./globals.css";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  weight: ["500", "600", "700"],
+});
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -30,23 +40,24 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="antialiased selection:bg-indigo-500/40 selection:text-white">
+      <body className="flex min-h-screen flex-col antialiased selection:bg-[#E04F2E]/20 selection:text-[#161412]">
         <AuthProvider>
           <Navbar />
-          <main className="mx-auto w-full max-w-7xl px-4 pb-20 pt-6 sm:px-6 lg:px-8">
+          <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-20 pt-8 sm:px-6 lg:px-8">
             {children}
           </main>
-          <footer className="no-print border-t border-white/10 py-6 text-center text-xs text-slate-400">
+          <footer className="no-print border-t border-[#E6E1D8] bg-[#FFFFFF] py-6 text-xs text-[#5C574F]">
             <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6 lg:px-8">
-              <p>
-                FestPass · AURA &apos;26 Mainstage Live Night · 100 Seats · ₹199
-                Flat Entry
+              <p className="font-medium text-[#161412]">
+                FestPass · AURA &apos;26 Mainstage Live Night{" "}
+                <span className="font-normal text-[#8C857B]">
+                  — 100 Seats · ₹199 Flat Entry
+                </span>
               </p>
-              <p className="font-mono text-[11px] text-slate-500">
-                PostgreSQL row-level locking · HMAC-SHA256 QR passes ·
-                Idempotent webhooks
+              <p className="font-mono text-[11px] text-[#8C857B]">
+                Row-locked seat holds · HMAC-SHA256 QR passes · Idempotent webhooks
               </p>
             </div>
           </footer>

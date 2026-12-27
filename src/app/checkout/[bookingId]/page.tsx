@@ -24,7 +24,12 @@ declare global {
   interface Window {
     Razorpay?: new (options: Record<string, unknown>) => {
       open: () => void;
-      on: (event: string, cb: (res: { error?: { description?: string; metadata?: { payment_id?: string } } }) => void) => void;
+      on: (
+        event: string,
+        cb: (res: {
+          error?: { description?: string; metadata?: { payment_id?: string } };
+        }) => void
+      ) => void;
     };
   }
 }
@@ -136,7 +141,7 @@ export default function CheckoutPage({
         email: user?.email || "",
         contact: user?.phone || "",
       },
-      theme: { color: "#6366f1" },
+      theme: { color: "#E04F2E" },
       handler: async (response: {
         razorpay_order_id: string;
         razorpay_payment_id: string;
@@ -260,7 +265,6 @@ export default function CheckoutPage({
         return;
       }
 
-      // SUCCESS: verify through the exact same /api/payments/verify endpoint used by live Razorpay
       const verifyRes = await fetch("/api/payments/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -323,22 +327,22 @@ export default function CheckoutPage({
 
   if (loading || authLoading) {
     return (
-      <div className="mx-auto my-12 max-w-2xl">
-        <div className="h-96 animate-pulse rounded-3xl bg-white/5" />
+      <div className="mx-auto my-8 max-w-2xl">
+        <div className="h-96 animate-pulse rounded-2xl border border-[#E6E1D8] bg-[#F3EFE8]" />
       </div>
     );
   }
 
   if (!booking) {
     return (
-      <div className="glass-panel mx-auto my-12 max-w-lg rounded-3xl p-8 text-center">
-        <AlertCircle className="mx-auto h-10 w-10 text-rose-400" />
-        <p className="mt-3 text-sm text-slate-300">
+      <div className="editorial-card mx-auto my-12 max-w-lg rounded-2xl p-8 text-center">
+        <AlertCircle className="mx-auto h-10 w-10 text-[#BE123C]" />
+        <p className="mt-3 text-sm text-[#5C574F]">
           {message?.text || "Booking not found."}
         </p>
         <Link
           href="/"
-          className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2 text-sm font-semibold text-white"
+          className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-[#161412] px-4 py-2 text-sm font-semibold text-white"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Seat Map
         </Link>
@@ -352,22 +356,22 @@ export default function CheckoutPage({
     booking.status === "REFUND_REQUIRED" || booking.status === "REFUNDED";
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 py-4">
+    <div className="mx-auto max-w-2xl space-y-5">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 transition hover:text-white"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5C574F] transition hover:text-[#161412]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Event &amp; Seat Map
       </Link>
 
-      <div className="glass-panel overflow-hidden rounded-3xl p-6 sm:p-8">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="editorial-card overflow-hidden rounded-2xl p-6 sm:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E6E1D8] pb-5">
           <div>
-            <span className="font-mono text-xs text-slate-400">
+            <span className="font-mono text-xs font-medium text-[#8C857B]">
               BOOKING REF · {booking.bookingRef}
             </span>
-            <h1 className="mt-1 text-2xl font-bold text-white">
+            <h1 className="font-display mt-1 text-2xl font-bold text-[#161412]">
               {isConfirmed
                 ? "Booking Confirmed"
                 : isPending
@@ -378,12 +382,12 @@ export default function CheckoutPage({
             </h1>
           </div>
           <span
-            className={`rounded-full px-3 py-1 font-mono text-xs font-semibold ${
+            className={`rounded-full border px-3 py-1 font-mono text-xs font-semibold ${
               isConfirmed
-                ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/40"
+                ? "border-[#BBF7D0] bg-[#ECFDF3] text-[#15803D]"
                 : isPending
-                  ? "bg-amber-500/20 text-amber-200 ring-1 ring-amber-400/40"
-                  : "bg-rose-500/20 text-rose-300 ring-1 ring-rose-400/40"
+                  ? "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
+                  : "border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]"
             }`}
           >
             {booking.status}
@@ -404,28 +408,28 @@ export default function CheckoutPage({
         {/* Status feedback */}
         {message && (
           <div
-            className={`mt-5 flex items-start gap-2.5 rounded-2xl border p-4 text-sm ${
+            className={`mt-5 flex items-start gap-2.5 rounded-xl border p-4 text-sm font-medium ${
               message.type === "success"
-                ? "border-emerald-400/40 bg-emerald-500/10 text-emerald-200"
-                : "border-rose-400/40 bg-rose-500/10 text-rose-200"
+                ? "border-[#BBF7D0] bg-[#ECFDF3] text-[#15803D]"
+                : "border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]"
             }`}
           >
             {message.type === "success" ? (
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
             ) : (
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
             )}
             <span>{message.text}</span>
           </div>
         )}
 
         {/* Booking Details */}
-        <div className="mt-6 space-y-3 rounded-2xl border border-white/10 bg-slate-950/50 p-5 text-sm">
+        <div className="mt-6 space-y-3 rounded-xl border border-[#E6E1D8] bg-[#FAF8F5] p-5 text-sm">
           <DetailRow label="Event" value="AURA '26 — Mainstage Live Night" />
           <DetailRow
             label="Reserved Seats"
             value={
-              <span className="font-mono font-bold text-indigo-300">
+              <span className="font-mono font-bold text-[#E04F2E]">
                 {booking.seatLabels.join(", ")} ({booking.seatCount})
               </span>
             }
@@ -433,7 +437,7 @@ export default function CheckoutPage({
           <DetailRow
             label="Order ID"
             value={
-              <span className="font-mono text-xs text-slate-300">
+              <span className="font-mono text-xs text-[#5C574F]">
                 {booking.razorpayOrderId || "Pending"}
               </span>
             }
@@ -442,7 +446,7 @@ export default function CheckoutPage({
             <DetailRow
               label="Payment ID"
               value={
-                <span className="font-mono text-xs text-emerald-300">
+                <span className="font-mono text-xs font-semibold text-[#15803D]">
                   {booking.razorpayPaymentId}
                 </span>
               }
@@ -452,7 +456,7 @@ export default function CheckoutPage({
             <DetailRow
               label="Verified Via"
               value={
-                <span className="font-mono text-xs text-slate-300">
+                <span className="font-mono text-xs text-[#5C574F]">
                   {booking.paymentVerifiedVia}
                 </span>
               }
@@ -462,7 +466,7 @@ export default function CheckoutPage({
             <DetailRow
               label="Refund ID"
               value={
-                <span className="font-mono text-xs text-sky-300">
+                <span className="font-mono text-xs font-semibold text-[#0F766E]">
                   {booking.refundId}
                 </span>
               }
@@ -474,9 +478,9 @@ export default function CheckoutPage({
               value={formatDateTime(booking.confirmedAt)}
             />
           )}
-          <div className="flex items-center justify-between border-t border-white/10 pt-3">
-            <span className="font-semibold text-white">Total Amount</span>
-            <span className="font-mono text-2xl font-bold text-white">
+          <div className="flex items-center justify-between border-t border-[#E6E1D8] pt-3">
+            <span className="font-bold text-[#161412]">Total Amount</span>
+            <span className="font-mono text-2xl font-bold text-[#161412]">
               {formatINR(booking.amountPaise)}
             </span>
           </div>
@@ -493,7 +497,7 @@ export default function CheckoutPage({
                   ? void handleLiveRazorpayPay()
                   : setShowSimulator(true)
               }
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/30 transition hover:brightness-110 disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E04F2E] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#C73E1F] disabled:opacity-50"
             >
               {busy ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -509,13 +513,13 @@ export default function CheckoutPage({
               type="button"
               disabled={busy}
               onClick={() => void handleCancelHold()}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-200 disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#DDD6CA] bg-white px-4 py-2.5 text-xs font-semibold text-[#5C574F] transition hover:border-[#FECDD3] hover:bg-[#FFF1F2] hover:text-[#BE123C] disabled:opacity-50"
             >
               Release Seats &amp; Cancel Hold
             </button>
 
             {booking.failureReason && (
-              <p className="text-center text-xs text-amber-300/90">
+              <p className="text-center text-xs font-medium text-[#B45309]">
                 Last attempt: {booking.failureReason}
               </p>
             )}
@@ -526,14 +530,14 @@ export default function CheckoutPage({
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/tickets"
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#15803D] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#166534]"
             >
               <CheckCircle2 className="h-4 w-4" />
               View Your QR Tickets
             </Link>
             <Link
               href="/"
-              className="flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-slate-200 hover:bg-white/10"
+              className="flex items-center justify-center rounded-xl border border-[#DDD6CA] bg-white px-4 py-3 text-sm font-semibold text-[#161412] hover:bg-[#F3EFE8]"
             >
               Event Home
             </Link>
@@ -543,13 +547,13 @@ export default function CheckoutPage({
         {!isPending && !isConfirmed && (
           <div className="mt-6 space-y-3">
             {(booking.failureReason || booking.refundReason) && (
-              <p className="rounded-xl border border-white/10 bg-white/5 p-3 text-xs text-slate-300">
+              <p className="rounded-xl border border-[#E6E1D8] bg-[#FAF8F5] p-3 text-xs text-[#5C574F]">
                 {booking.refundReason || booking.failureReason}
               </p>
             )}
             <Link
               href="/"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 px-5 py-3 text-sm font-bold text-white hover:bg-indigo-400"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#161412] px-5 py-3 text-sm font-bold text-white hover:bg-[#2C2824]"
             >
               Select Available Seats Again
             </Link>
@@ -557,33 +561,33 @@ export default function CheckoutPage({
         )}
       </div>
 
-      {/* Built-in Razorpay Test Mode Simulator Modal */}
+      {/* Built-in Razorpay Test Mode Simulator Modal (Crisp Light Sheet) */}
       {showSimulator && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md overflow-hidden rounded-3xl border border-indigo-400/30 bg-slate-950 shadow-2xl">
-            <div className="flex items-center justify-between bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-4 text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#161412]/50 p-4 backdrop-blur-xs">
+          <div className="editorial-card-elevated w-full max-w-md overflow-hidden rounded-2xl bg-white">
+            <div className="flex items-center justify-between border-b border-[#E6E1D8] bg-[#161412] px-5 py-4 text-white">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-indigo-100">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-[#D6CFC3]">
                   Razorpay Test Mode Simulator
                 </p>
-                <h2 className="text-lg font-bold">
+                <h2 className="font-display text-lg font-bold">
                   FestPass · {formatINR(booking.amountPaise)}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setShowSimulator(false)}
-                className="rounded-lg p-1 text-white/80 hover:bg-white/15 hover:text-white"
+                className="rounded-lg p-1 text-white/70 hover:bg-white/15 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <div className="space-y-4 p-5">
-              <p className="text-xs leading-relaxed text-slate-400">
+              <p className="text-xs leading-relaxed text-[#5C574F]">
                 Live Razorpay Test API keys are not configured in this
                 environment, so this simulator runs the{" "}
-                <span className="font-semibold text-slate-200">
+                <span className="font-semibold text-[#161412]">
                   exact same HMAC-SHA256 signature verification &amp; idempotent
                   webhook pipeline
                 </span>
@@ -605,8 +609,8 @@ export default function CheckoutPage({
                     onClick={() => setMethod(id)}
                     className={`flex flex-col items-center gap-1 rounded-xl border p-2.5 text-[11px] font-semibold transition ${
                       method === id
-                        ? "border-indigo-400 bg-indigo-500/20 text-indigo-200"
-                        : "border-white/10 bg-white/5 text-slate-400 hover:text-white"
+                        ? "border-[#161412] bg-[#FAF8F5] text-[#161412]"
+                        : "border-[#E6E1D8] bg-white text-[#8C857B] hover:text-[#161412]"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -620,7 +624,7 @@ export default function CheckoutPage({
                   type="button"
                   disabled={busy}
                   onClick={() => void handleSimulatorAction("SUCCESS")}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#15803D] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#166534] disabled:opacity-50"
                 >
                   {busy ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -634,7 +638,7 @@ export default function CheckoutPage({
                   type="button"
                   disabled={busy}
                   onClick={() => void handleSimulatorAction("WEBHOOK_ONLY")}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/15 px-4 py-2.5 text-xs font-semibold text-sky-200 transition hover:bg-sky-500/25 disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#99F6E4] bg-[#F0FDFA] px-4 py-2.5 text-xs font-semibold text-[#0F766E] transition hover:bg-[#CCFBF1] disabled:opacity-50"
                 >
                   <WifiOff className="h-4 w-4" />
                   Simulate Client Drop + Webhook Recovery
@@ -644,7 +648,7 @@ export default function CheckoutPage({
                   type="button"
                   disabled={busy}
                   onClick={() => void handleSimulatorAction("FAIL")}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-400/40 bg-rose-500/10 px-4 py-2.5 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/20 disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#FECDD3] bg-[#FFF1F2] px-4 py-2.5 text-xs font-semibold text-[#BE123C] transition hover:bg-[#FFE4E6] disabled:opacity-50"
                 >
                   <XCircle className="h-4 w-4" />
                   Simulate Bank Decline / Failure
@@ -667,8 +671,8 @@ function DetailRow({
 }) {
   return (
     <div className="flex items-center justify-between gap-4">
-      <span className="text-slate-400">{label}</span>
-      <span className="text-right font-medium text-slate-100">{value}</span>
+      <span className="text-[#5C574F]">{label}</span>
+      <span className="text-right font-medium text-[#161412]">{value}</span>
     </div>
   );
 }
